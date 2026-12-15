@@ -1,0 +1,279 @@
+\documentclass[12pt,a4paper]{article}
+
+% ====== Packages ======
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\usepackage{setspace}
+\usepackage{xepersian}
+
+% ====== Settings ======
+% فونت متن رو می‌تونی به دلخواه خودت تغییر بدی (مثل Yas یا Vazirmatn)
+\settextfont{Arad} 
+\setmathdigitfont{Arad}
+\onehalfspacing % فاصله خطوط 1.5
+
+\begin{document}
+	
+	% ====== Title Page ======
+	\begin{titlepage}
+		\centering
+		\vspace*{4cm}
+		{\Huge \bfseries پاسخنامه تمرین سری ششم\par}
+		\vspace{2cm}
+		{\Large \bfseries درس: روش‌های ریاضی در مهندسی\par}
+		\vspace{1.5cm}
+		{\Large \bfseries استاد: دکتر حسین پیل آرام\par}
+		\vspace{2cm}
+		{\Large نام دانشجو: محمد مهدی شمسایی\par}
+		\vspace{0.5cm}
+		{\Large شماره دانشجویی: [student ID removed]\par}
+		\vfill
+		{\large دانشگاه صنعتی شریف\par}
+		{\large دانشکده مهندسی برق\par}
+		\vspace{1cm}
+	\end{titlepage}
+	
+	\newpage
+	
+	% ====== Question 1 ======
+	\section*{پاسخ سوال ۱}
+	\textbf{الف)} برای اثبات نامساوی مینکووسکی ابتدا فرض می‌کنیم $q = \frac{p}{p-1}$ تا رابطه $\frac{1}{p} + \frac{1}{q} = 1$ برقرار شود. با استفاده از راهنمایی سوال داریم:
+	\begin{equation*}
+		|x_i + y_i|^p = |x_i + y_i| |x_i + y_i|^{p-1} \le |x_i||x_i + y_i|^{p-1} + |y_i||x_i + y_i|^{p-1}
+	\end{equation*}
+	حال روی تمام $i$ها جمع می‌بندیم:
+	\begin{equation*}
+		\sum_{i=1}^n |x_i + y_i|^p \le \sum_{i=1}^n |x_i||x_i + y_i|^{p-1} + \sum_{i=1}^n |y_i||x_i + y_i|^{p-1}
+	\end{equation*}
+	طبق نامساوی هولدر برای هر یک از جملات سمت راست داریم:
+	\begin{equation*}
+		\sum_{i=1}^n |x_i||x_i + y_i|^{p-1} \le \left( \sum_{i=1}^n |x_i|^p \right)^{\frac{1}{p}} \left( \sum_{i=1}^n (|x_i + y_i|^{p-1})^q \right)^{\frac{1}{q}}
+	\end{equation*}
+	از آنجا که $(p-1)q = p$ است، عبارت بالا ساده می‌شود. با جایگذاری این نتیجه در نامساوی اولیه و فاکتورگیری از عبارت مشترک به دست می‌آوریم:
+	\begin{equation*}
+		\sum_{i=1}^n |x_i + y_i|^p \le \left[ \left( \sum |x_i|^p \right)^{\frac{1}{p}} + \left( \sum |y_i|^p \right)^{\frac{1}{p}} \right] \left( \sum |x_i + y_i|^p \right)^{\frac{1}{q}}
+	\end{equation*}
+	با تقسیم دو طرف بر $\left( \sum |x_i + y_i|^p \right)^{\frac{1}{q}}$ و توجه به اینکه $1 - \frac{1}{q} = \frac{1}{p}$، اثبات کامل می‌شود.
+	
+	\vspace{0.5cm}
+	\textbf{ب)} می‌دانیم نرم-۲ یک ماتریس به صورت $\|M\|_2 = \sqrt{\lambda_{\max}(M^T M)}$ تعریف می‌شود. با جایگذاری $M = A^{-1}$ داریم:
+	\begin{equation*}
+		\|A^{-1}\|_2 = \sqrt{\lambda_{\max}((A^{-1})^T A^{-1})} = \sqrt{\lambda_{\max}((A A^T)^{-1})}
+	\end{equation*}
+	از آنجا که مقادیر ویژه ماتریس معکوس، معکوس مقادیر ویژه ماتریس اصلی است و همچنین مقادیر ویژه غیرصفر $A A^T$ با $A^T A$ برابرند، بیشترین مقدار ویژه معکوس برابر با معکوسِ کوچک‌ترین مقدار ویژه $A^T A$ خواهد بود:
+	\begin{equation*}
+		\|A^{-1}\|_2 = \sqrt{\frac{1}{\lambda_{\min}(A^T A)}} = \frac{1}{\sqrt{\lambda_{\min}(A^T A)}}
+	\end{equation*}
+	
+	\vspace{0.5cm}
+	\textbf{پ)} نرم بی‌نهایت القایی ماتریس به صورت $\|A\|_\infty = \max_{x \ne 0} \frac{\|Ax\|_\infty}{\|x\|_\infty}$ است. فرض میکنیم\\ $y = Ax$. در این صورت $y_i = \sum_j a_{ij} x_j$. برای هر درایه داریم:
+	\begin{equation*}
+		|y_i| = \left| \sum_j a_{ij} x_j \right| \le \sum_j |a_{ij}| |x_j| \le \|x\|_\infty \sum_j |a_{ij}|
+	\end{equation*}
+	بنابراین $\|y\|_\infty \le \|x\|_\infty \max_i \sum_j |a_{ij}|$ که نشان می‌دهد $\|A\|_\infty \le \max_i \sum_j |a_{ij}|$. 
+	برای اثبات برابری، سطری مانند $k$ را انتخاب میکنیم که مجموع قدر مطلق درایه‌های آن بیشینه باشد. بردار $x$ را به گونه‌ای میسازیم که $x_j = \text{sign}(a_{kj})$. در این حالت $\|x\|_\infty = 1$ و درایه $k$ام از بردار خروجی دقیقا برابر $\sum_j |a_{kj}|$ می‌شود. پس برابری برقرار است.
+	
+	\vspace{0.5cm}
+	\textbf{ت)} می‌توانیم ماتریس درون پرانتز را به شکل $zI - A = z(I - \frac{A}{z})$ بازنویسی کنیم. چون فرض شده $|z| > \|A\|$، در نتیجه $\|\frac{A}{z}\| < 1$ خواهد بود. با استفاده از بسط سری نیومن برای معکوس ماتریس داریم:
+	\begin{equation*}
+		R(z) = (zI - A)^{-1} = \frac{1}{z} \left(I - \frac{A}{z}\right)^{-1} = \frac{1}{z} \sum_{k=0}^\infty \left(\frac{A}{z}\right)^k
+	\end{equation*}
+	با اعمال نرم روی طرفین و استفاده از نامساوی مثلثی و خاصیت زیرضرب‌شوندگی نرم‌ها:
+	\begin{equation*}
+		\|R(z)\| \le \frac{1}{|z|} \sum_{k=0}^\infty \frac{\|A\|^k}{|z|^k} = \frac{1}{|z|} \left( \frac{1}{1 - \frac{\|A\|}{|z|}} \right) = \frac{1}{|z| - \|A\|}
+	\end{equation*}
+	
+	\newpage
+	
+	% ====== Question 2 ======
+	\section*{پاسخ سوال ۲}
+	\textbf{الف)} طبق رابطه خطی، خروجی نویزی به صورت $y + \Delta y = W(x + \Delta x)$ است. چون $y = Wx$، نتیجه می‌گیریم $\Delta y = W \Delta x$. از تعریف نرم القایی داریم:
+	\begin{equation*}
+		\|\Delta y\|_\infty \le \|W\|_\infty \|\Delta x\|_\infty
+	\end{equation*}
+	با محدود کردن $\|W\|_\infty \le \gamma$، کران بالای خطای خروجی به صورت $\|\Delta y\|_\infty \le \gamma \|\Delta x\|_\infty$ کنترل می‌شود. یعنی حداکثر خطای مطلق در هر درایه خروجی مستقیما توسط $\gamma$ محدود می‌گردد.
+	
+	\vspace{0.5cm}
+	\textbf{ب)} برای ارتباط دادن نرم‌های انرژی (نرم-۲) به نرم بی‌نهایت، از قضایای هم‌ارزی نرم‌ها استفاده می‌کنیم. برای هر بردار $z \in \mathbb{R}^k$ می‌دانیم: $\|z\|_\infty \le \|z\|_2 \le \sqrt{k} \|z\|_\infty$.
+	با استفاده از این خاصیت برای بردار خروجی ($m$ بعدی) و بردار ورودی داریم:
+	\begin{equation*}
+		\|\Delta y\|_2 \le \sqrt{m} \|\Delta y\|_\infty \le \sqrt{m} \|W\|_\infty \|\Delta x\|_\infty \le \sqrt{m} \gamma \|\Delta x\|_2
+	\end{equation*}
+	بنابراین محدودیت نرم بی‌نهایت، کران $\|\Delta y\|_2 \le \gamma \sqrt{m} \|\Delta x\|_2$ را روی خطای انرژی تحمیل می‌کند.
+	این کران لزوما \textbf{بهینه} نیست. دلیل آن استفاده از نامساوی‌های هم‌ارزی است که در حالت کلی (مخصوصا برای ابعاد بزرگ $m$) کران را \lr{Loose} می‌کنند. کران دقیق در نرم انرژی منحصرا توسط $\|W\|_2$ تعیین می‌شود.
+	
+	\vspace{0.5cm}
+	\textbf{پ)} برای محاسبه خطای نسبی، از روابط $\Delta y = W \Delta x$ و $x = W^{-1} y$ استفاده می‌کنیم. با اعمال نرم بی‌نهایت داریم:
+	\begin{align*}
+		\|\Delta y\|_\infty &\le \|W\|_\infty \|\Delta x\|_\infty \\
+		\|x\|_\infty &\le \|W^{-1}\|_\infty \|y\|_\infty \implies \frac{1}{\|y\|_\infty} \le \frac{\|W^{-1}\|_\infty}{\|x\|_\infty}
+	\end{align*}
+	با ضرب این دو نامساوی به دست می‌آوریم:
+	\begin{equation*}
+		\frac{\|\Delta y\|_\infty}{\|y\|_\infty} \le (\|W\|_\infty \|W^{-1}\|_\infty) \frac{\|\Delta x\|_\infty}{\|x\|_\infty} = \kappa_\infty(W) \frac{\|\Delta x\|_\infty}{\|x\|_\infty}
+	\end{equation*}
+	صرفا کوچک نگه‌داشتن $\|W\|_\infty$ برای پایداری نسبی کافی نیست، زیرا خطای نسبی به \lr{Condition Number} وابسته است. ممکن است $\|W\|_\infty$ کوچک باشد، اما ماتریس \lr{Ill-conditioned} بوده و $\|W^{-1}\|_\infty$ بسیار بزرگ باشد که در این صورت نویز ورودی در خروجی به شدت تقویت می‌شود.
+	
+	\newpage
+	
+	% ====== Question 3 ======
+	\section*{پاسخ سوال ۳}
+	\textbf{الف)} بردار داده شده $q_1 = (0.5, 0.5, 0.5, 0.5)$ است که اندازه آن ۱ می‌باشد ($\|q_1\| = 1$). برای تکمیل پایه متعامد، از بردارهای پایه استاندارد مانند $e_1 = (1,0,0,0)$، $e_2 = (0,1,0,0)$ و $e_3 = (0,0,1,0)$ در فرآیند گرام-اشمیت استفاده می‌کنیم.
+	\begin{align*}
+		u_2 &= e_1 - (e_1 \cdot q_1)q_1 = (1,0,0,0) - 0.5(0.5, 0.5, 0.5, 0.5) = (0.75, -0.25, -0.25, -0.25) \\
+		q_2 &= \frac{u_2}{\|u_2\|} = \frac{1}{\sqrt{12}}(3, -1, -1, -1) \\
+		u_3 &= e_2 - (e_2 \cdot q_1)q_1 - (e_2 \cdot q_2)q_2 = \dots = (0, 2/3, -1/3, -1/3) \\
+		q_3 &= \frac{u_3}{\|u_3\|} = \frac{1}{\sqrt{6}}(0, 2, -1, -1) \\
+		u_4 &= e_3 - (e_3 \cdot q_1)q_1 - (e_3 \cdot q_2)q_2 - (e_3 \cdot q_3)q_3 = \dots = (0, 0, 1/2, -1/2) \\
+		q_4 &= \frac{u_4}{\|u_4\|} = \frac{1}{\sqrt{2}}(0, 0, 1, -1)
+	\end{align*}
+	پایه‌های $q_1$ تا $q_4$ تشکیل یک پایه متعامد یکه می‌دهند.
+	
+	\vspace{0.5cm}
+	\textbf{ب)} صفحه مورد نظر به موازات بردارهای $v_1=(1,1,-1,-1)$ و $v_2=(0,0,1,2)$ است و از نقطه $b=(1,0,1,0)$ می‌گذرد. فاصله نقطه $a=(0,1,1,0)$ تا این صفحه، برابر با اندازه تصویر بردار $(a-b)$ بر فضای متعامدِ بردارهای هادی صفحه است.
+	بردار واصل: $a - b = (-1, 1, 0, 0)$
+	بررسی تعامد با هادی‌های صفحه:
+	\begin{align*}
+		(a-b) \cdot v_1 &= -1(1) + 1(1) + 0 + 0 = 0 \\
+		(a-b) \cdot v_2 &= -1(0) + 1(0) + 0 + 0 = 0
+	\end{align*}
+	چون بردار $(a-b)$ مستقیما بر بردارهای $v_1$ و $v_2$ عمود است، این بردار خود فاصله‌ی عمودی را نشان می‌دهد. بنابراین فاصله نقطه تا صفحه برابر است با:
+	\begin{equation*}
+		d = \|a - b\| = \sqrt{(-1)^2 + 1^2 + 0^2 + 0^2} = \sqrt{2}
+	\end{equation*}
+	
+	\vspace{0.5cm}
+	\textbf{پ)} برای تجزیه QR، ستون‌های ماتریس $A$ را $v_1, v_2, v_3$ در نظر گرفته و روی آن‌ها گرام-اشمیت اجرا می‌کنیم:
+	$v_1 = (1, 1, 1, 1)^T \implies \|v_1\| = 2 \implies q_1 = (0.5, 0.5, 0.5, 0.5)^T$
+	$u_2 = v_2 - (v_2 \cdot q_1)q_1 = (-1, 4, 4, -1)^T - 3(0.5, 0.5, 0.5, 0.5)^T = (-2.5, 2.5, 2.5, -2.5)^T$
+	$\|u_2\| = 5 \implies q_2 = (-0.5, 0.5, 0.5, -0.5)^T$
+	$u_3 = v_3 - (v_3 \cdot q_1)q_1 - (v_3 \cdot q_2)q_2 = (1, -2, 2, 0)^T - 0.5 q_1 - (-0.5) q_2 = (0.5, -2, 2, -0.5)^T$
+	$\|u_3\| = \sqrt{8.5} = \frac{\sqrt{34}}{2} \implies q_3 = \frac{1}{\sqrt{34}}(1, -4, 4, -1)^T$
+	ماتریس‌های $Q$ و $R$ به شکل زیر حاصل می‌شوند:
+	\begin{equation*}
+		Q = \begin{bmatrix}
+			1/2 & -1/2 & 1/\sqrt{34} \\
+			1/2 & 1/2 & -4/\sqrt{34} \\
+			1/2 & 1/2 & 4/\sqrt{34} \\
+			1/2 & -1/2 & -1/\sqrt{34}
+		\end{bmatrix}, \quad
+		R = \begin{bmatrix}
+			2 & 3 & 0.5 \\
+			0 & 5 & -0.5 \\
+			0 & 0 & \sqrt{34}/2
+		\end{bmatrix}
+	\end{equation*}
+	
+	\newpage
+	
+	% ====== Question 4 ======
+	\section*{پاسخ سوال ۴}
+	\textbf{الف)} با دقت در ماتریس $A$ متوجه می‌شویم سطر دوم ۲ برابر سطر اول و سطر سوم ۳ برابر سطر اول است. پس رتبه ماتریس ۱ است ($\text{Rank}(A) = 1$).
+	\begin{itemize}
+		\item \textbf{فضای سطری $\mathcal{R}(A^T)$:} توسط سطر اول اسپان می‌شود.
+		$v_1 = \frac{1}{\sqrt{15}}(1, -2, 3, -1)^T$
+		
+		\item \textbf{فضای ستونی $\mathcal{R}(A)$:} توسط ستون اول اسپان می‌شود.
+		$u_1 = \frac{1}{\sqrt{14}}(1, 2, 3)^T$
+		
+		\item \textbf{فضای پوچی $\mathcal{N}(A)$:} باید بردارهایی متعامد بر $v_1$ بیابیم. ابعاد آن $4-1=3$ است. بردارهای $(2,1,0,0)$، $(-3,0,1,0)$ و $(1,0,0,1)$ متعامد بر فضای سطری و مستقل خطی‌اند. با اعمال گرام-اشمیت روی این ۳ بردار:
+		$n_1 = \frac{1}{\sqrt{5}}(2, 1, 0, 0)^T$ \\
+		$n_2 = \frac{1}{\sqrt{70}}(-3, 6, 5, 0)^T$ \\
+		$n_3 = \frac{1}{\sqrt{210}}(1, -2, 3, 14)^T$
+		
+		\item \textbf{فضای پوچی چپ $\mathcal{N}(A^T)$:} بردارهای متعامد بر فضای ستونی. ابعاد آن $3-1=2$ است. بردارهای $(2,-1,0)$ و $(3,0,-1)$ عمود بر $u_1$ هستند. با گرام-اشمیت:
+		$l_1 = \frac{1}{\sqrt{5}}(2, -1, 0)^T$ \\
+		$l_2 = \frac{1}{\sqrt{70}}(3, 6, -5)^T$
+	\end{itemize}
+	
+	\vspace{0.5cm}
+	\textbf{ب)} \textbf{اثبات با استقرا:}
+	\textbf{پایه استقرا ($k=1$):} بردار $u_1 = x_1 / \|x_1\|$ تعریف می‌شود که آشکارا همان فضای $x_1$ را می‌سازد و نرم آن ۱ است.\\
+	\textbf{گام استقرا:} فرض می‌کنیم حکم برای $k-1$ صادق باشد (یعنی $u_1$ تا $u_{k-1}$ پایه‌ای متعامد یکه برای فضای اسپان‌شده توسط $x_1$ تا $x_{k-1}$ باشند). 
+	برای مرحله $k$، فرآیند گرام-اشمیت بردار $v_k = x_k - \sum_{i=1}^{k-1} (x_k \cdot u_i) u_i$ را تولید می‌کند. چون $x_k$ از بردارهای قبلی مستقل خطی است، $v_k \ne 0$. با نرمال کردن آن $u_k = v_k / \|v_k\|$ به دست می‌آید.
+	از آنجا که $u_k$ ترکیب خطی $x_k$ و بردارهای $\{u_1, \dots, u_{k-1}\}$ است، فضای اسپان‌شده تغییر نمی‌کند و $u_k \in \mathcal{S}_k$ خواهد بود. همچنین بنا به ساختار گرام-اشمیت، $u_k$ بر تمامی پایه‌های قبلی عمود است و نرم یک دارد. پس حکم برای هر $k$ برقرار است.
+	
+	\newpage
+	
+	% ====== Question 5 ======
+	\section*{پاسخ سوال ۵}
+	\textbf{الف)} می‌دانیم اثر ماتریس مجموع عناصر قطر اصلی است: $\text{trace}(B) = \sum_{i=1}^n B_{ii}$. و همچنین $\text{trace}(B^* B) = \sum_{i,j} |B_{ij}|^2$.
+	با اعمال نامساوی کوشی-شوارتز (\lr{Cauchy-Schwarz}) روی بردارهای $(1, \dots, 1)$ و $(B_{11}, \dots, B_{nn})$ داریم:
+	\begin{equation*}
+		|\text{trace}(B)|^2 = \left| \sum_{i=1}^n 1 \cdot B_{ii} \right|^2 \le \left(\sum_{i=1}^n 1^2\right) \left(\sum_{i=1}^n |B_{ii}|^2\right) = n \sum_{i=1}^n |B_{ii}|^2
+	\end{equation*}
+	چون مجموع توان دوم عناصر روی قطر از مجموع توان دوم کل عناصر ماتریس کوچکتر یا مساوی است ($\sum |B_{ii}|^2 \le \sum_{i,j} |B_{ij}|^2 = \text{trace}(B^* B)$)، حکم ثابت می‌شود.
+	
+	\vspace{0.5cm}
+	\textbf{ب)} فرض کنید $b_j$ ستون $j$ام ماتریس $B$ باشد. ستون $j$ام ماتریس $AB$ برابر $Ab_j$ است. طبق تعریف نرم فروبنیوس:
+	\begin{equation*}
+		\|AB\|_F^2 = \sum_j \|A b_j\|_2^2
+	\end{equation*}
+	با استفاده از تعریف نرم-۲ ماتریسی ($\|Ax\|_2 \le \|A\|_2 \|x\|_2$):
+	\begin{equation*}
+		\sum_j \|A b_j\|_2^2 \le \sum_j \|A\|_2^2 \|b_j\|_2^2 = \|A\|_2^2 \sum_j \|b_j\|_2^2 = \|A\|_2^2 \|B\|_F^2
+	\end{equation*}
+	با جذر گرفتن از طرفین نامساوی ثابت می‌شود.
+	
+	\vspace{0.5cm}
+	\textbf{پ)} برای ماتریس‌های حقیقی داریم: $\text{trace}(B^2) = \sum_{i,j} B_{ij} B_{ji}$ و $\text{trace}(B^T B) = \sum_{i,j} B_{ij}^2$.
+	می‌دانیم که مربع هر عدد حقیقی غیرمنفی است، پس $(B_{ij} - B_{ji})^2 \ge 0$. با بسط این عبارت:
+	\begin{equation*}
+		B_{ij}^2 + B_{ji}^2 - 2B_{ij}B_{ji} \ge 0 \implies 2B_{ij}B_{ji} \le B_{ij}^2 + B_{ji}^2
+	\end{equation*}
+	اگر روی تمام $i$ و $j$ها جمع ببندیم:
+	\begin{equation*}
+		2 \sum_{i,j} B_{ij}B_{ji} \le \sum_{i,j} B_{ij}^2 + \sum_{i,j} B_{ji}^2 = 2 \sum_{i,j} B_{ij}^2 \implies \text{trace}(B^2) \le \text{trace}(B^T B)
+	\end{equation*}
+	
+	\vspace{0.5cm}
+	\textbf{ت)} نرم فروبنیوس ماتریس $(A-B)$ همواره غیرمنفی است:
+	\begin{align*}
+		0 \le \|A-B\|_F^2 &= \text{trace}((A-B)^T(A-B)) \\
+		&= \text{trace}(A^T A - A^T B - B^T A + B^T B) \\
+		&= \text{trace}(A^T A) - 2\text{trace}(A^T B) + \text{trace}(B^T B)
+	\end{align*}
+	(زیرا برای ماتریس‌های حقیقی $\text{trace}(A^T B) = \text{trace}(B^T A)$). با مرتب‌سازی رابطه به دست می‌آوریم:
+	\begin{equation*}
+		2\text{trace}(A^T B) \le \text{trace}(A^T A) + \text{trace}(B^T B) \implies \text{trace}(A^T B) \le \frac{\text{trace}(A^T A) + \text{trace}(B^T B)}{2}
+	\end{equation*}
+	
+	\newpage
+	
+	% ====== Question 6 ======
+	\section*{پاسخ سوال ۶}
+	\textbf{الف)} فرض میکنیم $x$ یک جواب دلخواه دستگاه $Ax=b$ باشد. همچنین نشان می‌دهیم $x^*$ نیز در دستگاه صدق می‌کند:
+	\begin{equation*}
+		Ax^* = A \left( A^T(AA^T)^{-1}b \right) = (AA^T)(AA^T)^{-1}b = Ib = b
+	\end{equation*}
+	حال تفاوت این دو را در $A$ ضرب می‌کنیم:
+	\begin{equation*}
+		A(x - x^*) = Ax - Ax^* = b - b = 0
+	\end{equation*}
+	بنابراین بردار $(x - x^*)$ در فضای پوچی ماتریس $A$ یعنی $N(A)$ قرار دارد.
+	
+	\vspace{0.5cm}
+	\textbf{ب)} برای نشان دادن تعامد، ضرب داخلی این دو بردار را محاسبه می‌کنیم:
+	\begin{equation*}
+		(x - x^*)^T x^* = (x - x^*)^T A^T (AA^T)^{-1} b = (A(x - x^*))^T (AA^T)^{-1} b
+	\end{equation*}
+	طبق قسمت (الف) می‌دانیم $A(x - x^*) = 0$، پس حاصل این ضرب صفر است و $(x - x^*) \perp x^*$.
+	طبق قضیه اساسی جبر خطی، از آنجا که $x^*$ به فرم $A^T y$ (با فرض $y = (AA^T)^{-1}b$) نوشته شده است، مستقیما در \textbf{فضای سطری ماتریس $A$} یعنی $R(A^T)$ قرار دارد.
+	
+	\vspace{0.5cm}
+	\textbf{پ)} هر جواب $x$ را می‌توانیم به صورت جمع دو بردار متعامد بنویسیم: $x = x^* + (x - x^*)$.
+	با استفاده از قضیه فیثاغورث (چون دو بردار بر هم عمودند) داریم:
+	\begin{equation*}
+		\|x\|^2 = \|x^* + (x - x^*)\|^2 = \|x^*\|^2 + \|x - x^*\|^2
+	\end{equation*}
+	از آنجا که نرم همواره غیرمنفی است ($\|x - x^*\|^2 \ge 0$)، نتیجه می‌گیریم $\|x\|^2 \ge \|x^*\|^2$. بنابراین $x^*$ کمترین نرم را در بین تمامی پاسخ‌ها دارد.
+	
+	\vspace{0.5cm}
+	\textbf{ت)} ماتریس‌های نگاشت (تصویر) به فضاهای اساسی عبارتند از:
+	\begin{itemize}
+		\item \textbf{نگاشت به فضای سطری $R(A^T)$:} ماتریس تصویر به صورت $P_R = A^T(AA^T)^{-1}A$ است. اندازه آن $n \times n$ و رتبه آن برابر با بعد فضای سطری یعنی $m$ است.
+		\item \textbf{نگاشت به فضای پوچی $N(A)$:} ماتریس تصویر به صورت $P_N = I - P_R = I - A^T(AA^T)^{-1}A$ است. اندازه آن نیز $n \times n$ و رتبه آن برابر با بعد فضای پوچی یعنی $n - m$ می‌باشد.
+	\end{itemize}
+	
+\end{document}
